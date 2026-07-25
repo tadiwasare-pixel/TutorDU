@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b2b4a" />
+    <title>TutorD · Study Hub 2026</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="icons/icon-192.svg" type="image/svg+xml" />
+    <style>
+        :root {
+            --bg: #f4f8fd;
+            --surface: #ffffff;
+            --surface-2: #eef4fb;
+            --text: #1b2b3c;
+            --muted: #5f7388;
+            --border: #d9e4f1;
+            --primary: #0b2b4a;
+            --primary-2: #173f67;
+            --accent: #f7c948;
+            --success: #1fb989;
+            --danger: #e05252;
+            --shadow: 0 10px 30px rgba(11, 43, 74, .08);
+            --radius: 22px;
+            --radius-sm: 14px;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            font-family: Inter, system-ui, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        button,
+        input,
+        textarea,
+        select {
+            font: inherit;
+        }
+        button {
+            cursor: pointer;
+        }
+        svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+        .app-header,
+        .bottom-nav,
+        .card,
+        .chip,
+        .level-chip,
+        .subject-chip,
+        .btn,
+        .icon-btn,
+        .post-item,
+        .topic,
+        .paper-item {
+            border-radius: 18px;
+        }
+        .app-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background: var(--primary);
+            color: white;
+            box-shadow: var(--shadow);
+            flex-shrink: 0;
+            z-index: 10;
+        }
+        .brand {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--accent);
+            color: var(--primary);
+            border-radius: 12px;
+        }
+        .brand-title {
+            font-weight: 800;
+            font-size: 1rem;
+        }
+        .brand-subtitle {
+            font-size: .7rem;
+            opacity: .8;
+        }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .icon-btn,
+        .pill {
+            border: none;
+            background: rgba(255, 255, 255, .12);
+            color: white;
+            padding: 8px 10px;
+            border-radius: 999px;
+            font-size: .75rem;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .pill.accent {
+            background: var(--accent);
+            color: var(--primary);
+            font-weight: 700;
+        }
+        .top-strips {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+        .level-strip,
+        .subject-strip {
+            display: flex;
+            gap: 6px;
+            overflow: auto;
+            padding: 8px 12px;
+            scrollbar-width: none;
+        }
+        .level-strip::-webkit-scrollbar,
+        .subject-strip::-webkit-scrollbar {
+            display: none;
+        }
+        .level-chip,
+        .subject-chip {
+            border: 1px solid var(--border);
+            background: var(--surface-2);
+            color: var(--text);
+            padding: 6px 14px;
+            white-space: nowrap;
+            border-radius: 999px;
+            font-size: .8rem;
+            font-weight: 600;
+        }
+        .level-chip.active,
+        .subject-chip.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        .main-content {
+            flex: 1;
+            overflow: auto;
+            padding: 12px 14px 10px;
+        }
+        .tab-pane {
+            display: none;
+            animation: fadeIn .25s ease;
+        }
+        .tab-pane.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            border-radius: var(--radius);
+        }
+        .card h2,
+        .card h3,
+        .card h4 {
+            margin: 0 0 10px;
+        }
+        .card h2 {
+            font-size: 1.2rem;
+        }
+        .card h3 {
+            font-size: 1rem;
+        }
+        .meta {
+            color: var(--muted);
+            font-size: .8rem;
+        }
+        .topic,
+        .paper-item,
+        .post-item,
+        .quiz-item,
+        .flashcard-item,
+        .planner-item {
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            margin-bottom: 8px;
+            border-radius: var(--radius-sm);
+        }
+        .topic-head,
+        .row-between {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            align-items: flex-start;
+        }
+        .inline-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+        .btn {
+            border: 1px solid var(--border);
+            background: var(--surface-2);
+            color: var(--text);
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: .8rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        .btn-accent {
+            background: var(--accent);
+            color: var(--primary);
+            border-color: var(--accent);
+        }
+        .btn-success {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+            border-color: var(--danger);
+        }
+        .btn-outline {
+            background: transparent;
+        }
+        .btn-sm {
+            padding: 4px 10px;
+            font-size: .7rem;
+        }
+        .input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: white;
+            margin-bottom: 8px;
+            font-size: .9rem;
+        }
+        textarea {
+            min-height: 72px;
+            resize: vertical;
+        }
+        .notes-body {
+            display: none;
+            margin-top: 10px;
+            padding: 12px;
+            background: var(--surface-2);
+            border-radius: var(--radius-sm);
+            font-size: .9rem;
+            line-height: 1.6;
+        }
+        .notes-body.show {
+            display: block;
+        }
+        .bottom-nav {
+            display: flex;
+            gap: 2px;
+            justify-content: space-around;
+            padding: 6px 8px 10px;
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            flex-shrink: 0;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+        }
+        .nav-item {
+            flex: 1 0 auto;
+            border: none;
+            background: transparent;
+            padding: 6px 4px;
+            color: var(--muted);
+            font-weight: 600;
+            font-size: .68rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            min-width: 44px;
+            border-radius: var(--radius-sm);
+            transition: background .2s;
+        }
+        .nav-item svg {
+            width: 20px;
+            height: 20px;
+        }
+        .nav-item.active {
+            background: var(--surface-2);
+            color: var(--primary);
+        }
+        .nav-item .badge-dot {
+            background: var(--danger);
+            color: white;
+            font-size: .6rem;
+            border-radius: 999px;
+            padding: 1px 6px;
+            margin-top: -2px;
+        }
+        .badge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+            gap: 8px;
+        }
+        .badge {
+            padding: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface-2);
+            border-radius: var(--radius-sm);
+            text-align: center;
+        }
+        .badge strong {
+            font-size: 1.3rem;
+            display: block;
+        }
+        .search-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 20, 30, .5);
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 60px 16px 16px;
+            z-index: 200;
+            backdrop-filter: blur(4px);
+        }
+        .search-overlay[hidden] {
+            display: none !important;
+        }
+        .search-card {
+            width: min(720px, 100%);
+            background: white;
+            padding: 16px;
+            border-radius: 24px;
+            max-height: 90vh;
+            overflow: auto;
+        }
+        .search-results {
+            max-height: 50vh;
+            overflow: auto;
+            margin: 10px 0;
+        }
+        .toast-host {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(92vw, 420px);
+            z-index: 300;
+            pointer-events: none;
+        }
+        .toast {
+            background: var(--primary);
+            color: white;
+            padding: 10px 16px;
+            border-radius: 999px;
+            margin-top: 6px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            pointer-events: auto;
+            font-weight: 500;
+            font-size: .85rem;
+        }
+        .tag {
+            display: inline-flex;
+            background: var(--surface-2);
+            color: var(--primary);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: .7rem;
+            font-weight: 700;
+        }
+        .tag.premium {
+            background: var(--accent);
+            color: var(--primary);
+        }
+        .empty {
+            color: var(--muted);
+            padding: 12px 4px;
+            font-style: italic;
+        }
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin: 8px 0;
+        }
+        .quiz-options label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--surface);
+            cursor: pointer;
+            transition: background .15s;
+        }
+        .quiz-options label:hover {
+            background: var(--surface-2);
+        }
+        .quiz-options input[type="radio"] {
+            accent-color: var(--primary);
+            width: 16px;
+            height: 16px;
+        }
+        .quiz-feedback {
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            margin-top: 8px;
+            font-weight: 500;
+        }
+        .quiz-feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .quiz-feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .flashcard-face {
+            padding: 20px;
+            background: var(--surface-2);
+            border-radius: var(--radius-sm);
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background .2s;
+        }
+        .flashcard-face:hover {
+            background: #dce6f5;
+        }
+        .planner-item .countdown {
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .planner-item .countdown.urgent {
+            color: var(--danger);
+        }
+        .streak-display {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+        .streak-display .fire {
+            font-size: 2rem;
+        }
+        .paywall-overlay {
+            background: rgba(11, 43, 74, .04);
+            border: 2px dashed var(--accent);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            text-align: center;
+            margin: 8px 0;
+        }
+        .paywall-overlay .lock-icon {
+            font-size: 2rem;
+        }
+
+        /* ─── New Premium Feature Styles ─── */
+        .timer-badge {
+            background: var(--danger);
+            color: white;
+            border-radius: 12px;
+            padding: 4px 10px;
+            font-weight: 700;
+            font-size: .9rem;
+            display: inline-block;
+        }
+        .boss-icon {
+            font-size: 3rem;
+            text-align: center;
+            margin: 10px 0;
+        }
+        .sim-canvas {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            width: 100%;
+            max-width: 320px;
+            height: auto;
+            min-height: 60px;
+            margin: 8px 0;
+            display: block;
+            padding: 10px;
+        }
+        .voice-chat-bubble {
+            background: var(--surface-2);
+            border-radius: 18px;
+            padding: 10px;
+            margin: 6px 0;
+            max-width: 85%;
+        }
+        .voice-chat-bubble.user {
+            background: var(--primary);
+            color: white;
+            margin-left: auto;
+        }
+        .grade-display {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-align: center;
+            padding: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: .85rem;
+        }
+        th,
+        td {
+            padding: 8px 10px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+        }
+        th {
+            background: var(--surface-2);
+            font-weight: 700;
+        }
+
+        @media (max-width: 640px) {
+            .topic-head,
+            .row-between {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .app-header {
+                padding: 10px 12px;
+            }
+            .brand-title {
+                font-size: .9rem;
+            }
+            .nav-item {
+                font-size: .6rem;
+            }
+            .nav-item svg {
+                width: 18px;
+                height: 18px;
+            }
+        }
+        @media (max-width: 480px) {
+            .bottom-nav {
+                gap: 0;
+                padding: 4px 4px 8px;
+            }
+            .nav-item {
+                padding: 4px 2px;
+            }
+            .card {
+                padding: 12px;
+            }
+            .main-content {
+                padding: 8px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══ HEADER ═══ -->
+    <header class="app-header">
+        <div class="brand">
+            <div class="brand-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5A2.5 2.5 0 0 0 17.5 16H4z"/>
+                    <path d="M4 6v12.5A2.5 2.5 0 0 0 6.5 21H20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M8 7.5h7M8 11h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div>
+                <div class="brand-title">TutorD</div>
+                <div class="brand-subtitle">· 2026 Study Hub</div>
+            </div>
+        </div>
+        <div class="header-actions">
+            <span id="syncBadge" class="pill">Synced</span>
+            <span id="xpBadge" class="pill accent">0 XP</span>
+            <button class="icon-btn" id="searchBtn" title="Search">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4.35-4.35" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- ═══ LEVEL / SUBJECT STRIPS ═══ -->
+    <section class="top-strips">
+        <div class="level-strip" id="levelStrip"></div>
+        <div class="subject-strip" id="subjectStrip"></div>
+    </section>
+
+    <!-- ═══ MAIN CONTENT ═══ -->
+    <main class="main-content">
+        <section class="tab-pane active" id="learnTab"></section>
+        <section class="tab-pane" id="quizTab"></section>
+        <section class="tab-pane" id="papersTab"></section>
+        <section class="tab-pane" id="plannerTab"></section>
+        <section class="tab-pane" id="communityTab"></section>
+        <section class="tab-pane" id="profileTab"></section>
+        <section class="tab-pane" id="toolsTab"></section>
+    </main>
+
+    <!-- ═══ BOTTOM NAV ═══ -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" data-tab="learnTab">
+            <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10.5V20h14v-9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Learn</span>
+        </button>
+        <button class="nav-item" data-tab="quizTab">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 9c0-1.7 1.3-3 3-3s3 1.3 3 3c0 1.5-1 2.5-2 3.2V14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r=".8" fill="currentColor"/></svg>
+            <span>Quiz</span>
+        </button>
+        <button class="nav-item" data-tab="papersTab">
+            <svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5M10 12h6M10 16h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>Papers</span>
+        </button>
+        <button class="nav-item" data-tab="plannerTab">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 2v4M16 2v4M3 10h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="14" r="1.5" fill="currentColor"/></svg>
+            <span>Planner</span>
+        </button>
+        <button class="nav-item" data-tab="communityTab">
+            <svg viewBox="0 0 24 24"><path d="M5 17.5V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-4 3.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            <span>Community</span>
+        </button>
+        <button class="nav-item" data-tab="profileTab">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 20a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>Profile</span>
+        </button>
+        <button class="nav-item" data-tab="toolsTab">
+            <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.77 3.77z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Tools</span>
+        </button>
+    </nav>
+
+    <!-- ═══ TOAST ═══ -->
+    <div id="toastHost" class="toast-host"></div>
+
+    <!-- ═══ SEARCH OVERLAY ═══ -->
+    <div id="searchOverlay" class="search-overlay" hidden>
+        <div class="search-card">
+            <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
+                <input class="input" id="searchInput" placeholder="Search notes, papers, updates…" style="margin:0;flex:1;" />
+                <button class="btn btn-primary" id="closeSearchBtn">✕</button>
+            </div>
+            <div id="searchResults" class="search-results"></div>
+        </div>
+    </div>
+
+    <script>
+        // ═══════════════════════════════════════════════════════════════
+        //  TUTORD 2026 – COMPLETE WITH ALL PREMIUM FEATURES
+        // ═══════════════════════════════════════════════════════════════
+
+        const SUPABASE_URL = 'https://npxzmivuhtazdixurpes.supabase.co';
+        const SUPABASE_ANON_KEY =
+            'sb_publishable_v6QagEXcrJW4mEKGOXVqJQ_bEZP1qgbeyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5weHptaXZ1aHRhemRpeHVycGVzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQxMjQzNjYsImV4cCI6MjA5OTcwMDM2Nn0.84C3Rq1wg48soYqYsdz0s3Dd2cp-o3IPrKCo5v7ktfI';
+
+        // ─── STATE ──────────────────────────────────────────────────
+        const state = {
+            currentLevel: 'olevel',
+            currentSubject: 'Mathematics',
+            done: JSON.parse(localStorage.getItem('tutord_done') || '[]'),
+            bookmarks: JSON.parse(localStorage.getItem('tutord_bookmarks') || '[]'),
+            xp: Number(localStorage.getItem('tutord_xp') || 0),
+            profile: JSON.parse(localStorage.getItem('tutord_profile') ||
+                '{"name":"Student","school":"Your School","grade":"Form 4","bio":"Offline-first learner"}'),
+            queue: JSON.parse(localStorage.getItem('tutord_queue') || '[]'),
+            streak: Number(localStorage.getItem('tutord_streak') || 0),
+            lastVisit: localStorage.getItem('tutord_lastVisit') || '',
+            premium: JSON.parse(localStorage.getItem('tutord_premium') || '{"active":true,"expiry":"2027-01-01"}'),
+            errorLog: JSON.parse(localStorage.getItem('tutord_errors') || '[]'),
+            badges: JSON.parse(localStorage.getItem('tutord_badges') || '[]'),
+            rankPoints: Number(localStorage.getItem('tutord_rankPoints') || 0)
+        };
+
+        // ─── SUBJECTS ──────────────────────────────────────────────
+        const subjects = {
+            olevel: [
+                { name: 'Mathematics', code: '4004' },
+                { name: 'English Language', code: '4005' },
+                { name: 'Combined Science', code: '4003' },
+                { name: 'Biology', code: '5006' },
+                { name: 'Physics', code: '5012' },
+                { name: 'Chemistry', code: '5009' },
+                { name: 'Computer Science', code: '4008' },
+                { name: 'History', code: '4023' }
+            ],
+            alevel: [
+                { name: 'Pure Mathematics', code: '9041' },
+                { name: 'Biology', code: '9006' },
+                { name: 'Physics', code: '9012' },
+                { name: 'Chemistry', code: '9009' },
+                { name: 'Computer Science', code: '9007' }
+            ],
+            grade7: [
+                { name: 'Mathematics', code: 'G7-7' },
+                { name: 'English Language', code: 'G7-2' },
+                { name: 'Social Science', code: 'G7-3' },
+                { name: 'Science & Tech', code: 'G7-4' }
+            ]
+        };
+
+        // ─── NOTES SEED ─────────────────────────────────────────────
+        const notesSeed = {
+            Mathematics: [
+                { title: 'Matrices Mastery', body: 'A matrix is a rectangular array arranged in rows and columns. Addition and subtraction require the same order. For a 2×2 matrix, determinant = ad − bc.', level: 'olevel' },
+                { title: 'Vectors', body: 'Vectors have both magnitude and direction. Add vectors by combining corresponding components. They are useful in translations and geometry.', level: 'olevel' },
+                { title: 'Algebraic Processes & Graphs', body: 'Linear equations use y = mx + c, where m is the gradient and c is the intercept. Plot points carefully and observe trends.', level: 'olevel' }
+            ],
+            'English Language': [
+                { title: 'Speech Writing', body: 'Use a salutation, a strong introduction, clear body points and a conclusion with a call to action.', level: 'olevel' },
+                { title: 'Free Composition', body: 'Choose a narrative or descriptive approach. Plan your structure first and keep tense consistent.', level: 'olevel' }
+            ],
+            'Combined Science': [
+                { title: 'Forces & Energy', body: 'Balanced forces give zero resultant force. Energy changes form, for example chemical to electrical or heat.', level: 'olevel' },
+                { title: 'Cells & Microscopy', body: 'Plant and animal cells differ in structure. Use a microscope to observe onion cells and cheek cells.', level: 'olevel' }
+            ],
+            Biology: [
+                { title: 'Cell Structure', body: 'Plant cells contain a cell wall and chloroplasts. Animal cells do not. The nucleus controls activities.', level: 'olevel' },
+                { title: 'Photosynthesis', body: 'Plants use sunlight, CO₂ and water to produce glucose and oxygen. Chlorophyll traps light energy.', level: 'olevel' }
+            ],
+            Physics: [
+                { title: 'Mechanics', body: "Newton's laws describe motion. Force equals mass times acceleration. Momentum is mass times velocity.", level: 'olevel' },
+                { title: 'Electricity', body: 'Ohm\'s law: V = IR. Current is the flow of charge. Resistors in series add; in parallel, reciprocals add.', level: 'olevel' }
+            ],
+            Chemistry: [
+                { title: 'Atomic Structure', body: 'Atoms contain protons, neutrons and electrons. Atomic number equals number of protons.', level: 'olevel' },
+                { title: 'Chemical Bonding', body: 'Ionic bonds form between metals and non-metals. Covalent bonds share electrons between non-metals.', level: 'olevel' }
+            ],
+            'Computer Science': [
+                { title: 'The Computer System', body: 'A computer system includes hardware, software, data, users and procedures.', level: 'olevel' },
+                { title: 'Programming Basics', body: 'Variables store data. Loops repeat actions. Conditionals (if/else) control flow.', level: 'olevel' }
+            ],
+            History: [
+                { title: 'African Nationalism', body: 'African nationalism promoted self-rule, resistance to colonialism and independence movements.', level: 'olevel' }
+            ],
+            'Pure Mathematics': [
+                { title: 'Functions', body: 'A function maps each input to exactly one output. Study domain, range, inverse and composition.', level: 'alevel' },
+                { title: 'Calculus', body: 'Differentiation finds rates of change. Integration finds areas under curves.', level: 'alevel' }
+            ],
+            'Social Science': [
+                { title: 'Citizenship', body: 'Citizenship includes rights, duties, respect for law and participation in community life.', level: 'grade7' }
+            ],
+            'Science & Tech': [
+                { title: 'Simple Machines', body: 'Levers, pulleys and gears make work easier. Mechanical advantage = load / effort.', level: 'grade7' }
+            ]
+        };
+
+        // ─── QUIZ SEED (with difficulty for predictive AI) ──────────
+        const quizSeed = [
+            { subject: 'Mathematics', level: 'olevel', question: 'What is the determinant of a 2×2 matrix [[a,b],[c,d]]?', options: ['ad − bc', 'ab + cd', 'ac − bd', 'ad + bc'], correct: 0, hint: 'For a 2×2 matrix, determinant = ad − bc.', difficulty: 'medium' },
+            { subject: 'Mathematics', level: 'olevel', question: 'What is the gradient of the line y = 3x + 5?', options: ['3', '5', '-3', '1/3'], correct: 0, hint: 'In y = mx + c, m is the gradient.', difficulty: 'easy' },
+            { subject: 'Combined Science', level: 'olevel', question: 'What is the function of chloroplasts in plant cells?', options: ['Photosynthesis', 'Respiration', 'Storage', 'Support'], correct: 0, hint: 'Chloroplasts contain chlorophyll for photosynthesis.', difficulty: 'easy' },
+            { subject: 'Combined Science', level: 'olevel', question: 'Which of these is a non-renewable energy source?', options: ['Solar', 'Coal', 'Wind', 'Hydro'], correct: 1, hint: 'Non-renewable sources are finite, like fossil fuels.', difficulty: 'easy' },
+            { subject: 'Physics', level: 'olevel', question: 'Newton\'s second law states that Force = ?', options: ['mass × acceleration', 'mass × velocity', 'mass / acceleration', 'velocity / time'], correct: 0, hint: 'F = ma is Newton\'s second law.', difficulty: 'easy' },
+            { subject: 'Physics', level: 'olevel', question: 'What is the SI unit of power?', options: ['Watt', 'Joule', 'Newton', 'Volt'], correct: 0, hint: 'Power is measured in Watts (W).', difficulty: 'easy' },
+            { subject: 'Chemistry', level: 'olevel', question: 'What is the atomic number of Carbon?', options: ['6', '12', '14', '8'], correct: 0, hint: 'Carbon has 6 protons, so atomic number 6.', difficulty: 'easy' },
+            { subject: 'Chemistry', level: 'olevel', question: 'Which type of bond involves sharing electrons?', options: ['Ionic', 'Covalent', 'Metallic', 'Hydrogen'], correct: 1, hint: 'Covalent bonds share electrons between non-metals.', difficulty: 'easy' },
+            { subject: 'Biology', level: 'olevel', question: 'Which organelle is known as the "powerhouse" of the cell?', options: ['Nucleus', 'Mitochondria', 'Ribosome', 'Golgi'], correct: 1, hint: 'Mitochondria produce ATP through respiration.', difficulty: 'easy' },
+            { subject: 'Biology', level: 'olevel', question: 'What is the process by which plants make their own food?', options: ['Respiration', 'Photosynthesis', 'Transpiration', 'Fermentation'], correct: 1, hint: 'Photosynthesis uses sunlight to make glucose.', difficulty: 'easy' },
+            { subject: 'Geography', level: 'olevel', question: 'What is the longest river in Africa?', options: ['Nile', 'Congo', 'Niger', 'Zambezi'], correct: 0, hint: 'The Nile is the longest river in Africa and the world.', difficulty: 'medium' },
+            { subject: 'Geography', level: 'olevel', question: 'Which biome is characterized by high rainfall and dense trees?', options: ['Desert', 'Savanna', 'Tropical rainforest', 'Tundra'], correct: 2, hint: 'Tropical rainforests have high rainfall and dense vegetation.', difficulty: 'medium' },
+            { subject: 'History', level: 'olevel', question: 'When did Zimbabwe gain independence?', options: ['1965', '1975', '1980', '1990'], correct: 2, hint: 'Zimbabwe gained independence on 18 April 1980.', difficulty: 'easy' },
+            { subject: 'History', level: 'olevel', question: 'Who was the first Prime Minister of Zimbabwe?', options: ['Robert Mugabe', 'Joshua Nkomo', 'Ian Smith', 'Canaan Banana'], correct: 0, hint: 'Robert Mugabe became Prime Minister in 1980.', difficulty: 'easy' },
+            { subject: 'English Language', level: 'olevel', question: 'Which of these is a correct plural form?', options: ['Childrens', 'Mice', 'Foots', 'Sheeps'], correct: 1, hint: '"Mice" is the correct plural of "mouse".', difficulty: 'easy' },
+            { subject: 'English Language', level: 'olevel', question: 'What is a simile?', options: ['A comparison using "like" or "as"', 'A direct comparison', 'An exaggeration', 'Giving human traits to objects'], correct: 0, hint: 'A simile uses "like" or "as" (e.g., "brave as a lion").', difficulty: 'easy' },
+            { subject: 'Computer Science', level: 'olevel', question: 'What does CPU stand for?', options: ['Central Processing Unit', 'Computer Personal Unit', 'Central Program Utility', 'Core Processing Utility'], correct: 0, hint: 'CPU is the brain of the computer.', difficulty: 'easy' },
+            { subject: 'Computer Science', level: 'olevel', question: 'Which of these is a programming language?', options: ['HTML', 'Python', 'CSS', 'SQL'], correct: 1, hint: 'Python is a high-level programming language.', difficulty: 'easy' },
+            { subject: 'Pure Mathematics', level: 'alevel', question: 'What is the derivative of x²?', options: ['2x', 'x', '2', 'x²'], correct: 0, hint: 'The derivative of xⁿ is n·xⁿ⁻¹.', difficulty: 'easy' },
+            { subject: 'Pure Mathematics', level: 'alevel', question: 'What is the integral of 2x dx?', options: ['x² + C', '2x² + C', 'x + C', 'x²'], correct: 0, hint: 'The integral of 2x is x² + C.', difficulty: 'easy' },
+            { subject: 'Mathematics', level: 'olevel', question: 'Solve for x: 2x + 6 = 14', options: ['x = 4', 'x = 5', 'x = 3', 'x = 8'], correct: 0, hint: 'Subtract 6 from both sides, then divide by 2.', difficulty: 'hard' },
+            { subject: 'Physics', level: 'olevel', question: 'A car accelerates from 0 to 20 m/s in 5 seconds. What is its acceleration?', options: ['4 m/s²', '5 m/s²', '2 m/s²', '10 m/s²'], correct: 0, hint: 'Acceleration = change in velocity / time = 20/5 = 4 m/s².', difficulty: 'hard' },
+            { subject: 'Chemistry', level: 'olevel', question: 'Balance: H₂ + O₂ → H₂O. What coefficient goes before H₂O?', options: ['2', '1', '3', '4'], correct: 0, hint: '2H₂ + O₂ → 2H₂O, so coefficient is 2.', difficulty: 'hard' },
+        ];
+
+        // ─── FLASHCARD SEED ─────────────────────────────────────────
+        const flashcardSeed = [
+            { subject: 'Mathematics', level: 'olevel', term: 'Gradient (slope)', definition: 'The steepness of a line, calculated as rise/run. In y = mx + c, m is the gradient.' },
+            { subject: 'Mathematics', level: 'olevel', term: 'Determinant (2×2)', definition: 'For matrix [[a,b],[c,d]], determinant = ad − bc.' },
+            { subject: 'Combined Science', level: 'olevel', term: 'Photosynthesis', definition: 'Process where plants use sunlight, CO₂ and water to make glucose and oxygen.' },
+            { subject: 'Combined Science', level: 'olevel', term: 'Ecosystem', definition: 'A community of living organisms interacting with their non-living environment.' },
+            { subject: 'Physics', level: 'olevel', term: 'Newton\'s First Law', definition: 'An object at rest stays at rest, and an object in motion stays in motion, unless acted on by a net force.' },
+            { subject: 'Physics', level: 'olevel', term: 'Ohm\'s Law', definition: 'Voltage = Current × Resistance (V = IR).' },
+            { subject: 'Chemistry', level: 'olevel', term: 'Ionic bond', definition: 'Bond formed by the transfer of electrons between a metal and a non-metal.' },
+            { subject: 'Chemistry', level: 'olevel', term: 'Covalent bond', definition: 'Bond formed by sharing electrons between two non-metals.' },
+            { subject: 'Biology', level: 'olevel', term: 'Mitochondria', definition: 'Organelle responsible for cellular respiration, producing ATP.' },
+            { subject: 'Biology', level: 'olevel', term: 'Nucleus', definition: 'Control centre of the cell, containing DNA and regulating gene expression.' },
+            { subject: 'History', level: 'olevel', term: 'Great Zimbabwe', definition: 'Ancient city in Zimbabwe built from dry-stone walls, a symbol of African civilization.' },
+            { subject: 'History', level: 'olevel', term: 'Scramble for Africa', definition: 'The invasion, occupation, and colonization of African territory by European powers (1880s–1900).' },
+            { subject: 'Computer Science', level: 'olevel', term: 'Algorithm', definition: 'A step-by-step procedure or set of rules to solve a problem or perform a task.' },
+            { subject: 'Computer Science', level: 'olevel', term: 'Binary', definition: 'Base-2 number system using only 0 and 1, used by computers internally.' },
+            { subject: 'English Language', level: 'olevel', term: 'Simile', definition: 'A figure of speech comparing two things using "like" or "as".' },
+            { subject: 'English Language', level: 'olevel', term: 'Metaphor', definition: 'A direct comparison between two unrelated things without using "like" or "as".' },
+            { subject: 'Pure Mathematics', level: 'alevel', term: 'Derivative', definition: 'The rate of change of a function with respect to a variable. For y = xⁿ, dy/dx = n·xⁿ⁻¹.' },
+            { subject: 'Pure Mathematics', level: 'alevel', term: 'Integral', definition: 'The reverse of differentiation; finds the area under a curve. The integral of xⁿ is xⁿ⁺¹/(n+1) + C.' }
+        ];
+
+        // ─── PAPERS SEED ────────────────────────────────────────────
+        const papersSeed = [2020, 2021, 2022, 2023, 2024].flatMap(year => [
+            { level: 'olevel', subject: 'Mathematics', code: '4004', title: `${year} Paper 1`, year, paper_type: 'Question', url: '', premium: false },
+            { level: 'olevel', subject: 'Mathematics', code: '4004', title: `${year} Paper 2`, year, paper_type: 'Question', url: '', premium: false },
+            { level: 'olevel', subject: 'English Language', code: '4005', title: `${year} Paper 1`, year, paper_type: 'Question', url: '', premium: false },
+            { level: 'olevel', subject: 'Combined Science', code: '4003', title: `${year} Paper 1`, year, paper_type: 'Question', url: '', premium: false },
+            { level: 'olevel', subject: 'Mathematics', code: '4004', title: `${year} Paper 1 (Marking Scheme)`, year, paper_type: 'Marking Scheme', url: '', premium: true },
+            { level: 'alevel', subject: 'Pure Mathematics', code: '9041', title: `${year} Paper 1 (Solutions)`, year, paper_type: 'Solutions', url: '', premium: true }
+        ]);
+
+        // ─── UPDATES SEED ───────────────────────────────────────────
+        const updatesSeed = [
+            { title: '🎯 Quizzes & Flashcards live!', body: 'Test your knowledge with interactive quizzes and spaced-repetition flashcards for all subjects.', category: 'Feature' },
+            { title: '📅 Exam Planner added', body: 'Set your exam dates and track countdowns. Daily streaks help you stay consistent.', category: 'Feature' },
+            { title: '💰 Premium Papers available', body: 'Unlock marking schemes and solution templates with Paynow mobile money integration.', category: 'Premium' },
+            { title: 'Offline icons enabled', body: 'All interface icons are rendered from local SVG and app assets are cached by the service worker.', category: 'Feature' },
+            { title: 'Backend ready for notes, updates and papers', body: 'The app can read and post content using Supabase REST tables once the database schema is created.', category: 'Backend' }
+        ];
+
+        // ─── HELPERS ──────────────────────────────────────────────────
+        function $(id) { return document.getElementById(id); }
+
+        function saveState() {
+            localStorage.setItem('tutord_done', JSON.stringify(state.done));
+            localStorage.setItem('tutord_bookmarks', JSON.stringify(state.bookmarks));
+            localStorage.setItem('tutord_xp', String(state.xp));
+            localStorage.setItem('tutord_profile', JSON.stringify(state.profile));
+            localStorage.setItem('tutord_queue', JSON.stringify(state.queue));
+            localStorage.setItem('tutord_streak', String(state.streak));
+            localStorage.setItem('tutord_lastVisit', state.lastVisit);
+            localStorage.setItem('tutord_premium', JSON.stringify(state.premium));
+            localStorage.setItem('tutord_errors', JSON.stringify(state.errorLog));
+            localStorage.setItem('tutord_badges', JSON.stringify(state.badges));
+            localStorage.setItem('tutord_rankPoints', String(state.rankPoints));
+        }
+
+        function toast(message) {
+            const el = document.createElement('div');
+            el.className = 'toast';
+            el.textContent = message;
+            $('toastHost').appendChild(el);
+            setTimeout(() => el.remove(), 2800);
+        }
+
+        function escapeHtml(value = '') {
+            return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        function getHeaders(preferReturn = true) {
+            return {
+                apikey: SUPABASE_ANON_KEY,
+                Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+                'Content-Type': 'application/json',
+                ...(preferReturn ? { Prefer: 'return=representation' } : {})
+            };
+        }
+
+        async function supabase(path, options = {}) {
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, options);
+            if (!res.ok) throw new Error(await res.text());
+            const text = await res.text();
+            return text ? JSON.parse(text) : null;
+        }
+
+        function queueInsert(table, payload) {
+            state.queue.push({ type: 'insert', table, payload, createdAt: Date.now() });
+            saveState();
+            updateSyncBadge();
+        }
+
+        async function flushQueue() {
+            if (!navigator.onLine || !state.queue.length) return;
+            const pending = [...state.queue];
+            state.queue = [];
+            for (const job of pending) {
+                try {
+                    await supabase(job.table, { method: 'POST', headers: getHeaders(), body: JSON.stringify(job.payload) });
+                } catch {
+                    state.queue.push(job);
+                }
+            }
+            saveState();
+            updateSyncBadge();
+        }
+
+        function updateSyncBadge() {
+            const badge = $('syncBadge');
+            if (!navigator.onLine) badge.textContent = 'Offline';
+            else if (state.queue.length) badge.textContent = `${state.queue.length} queued`;
+            else badge.textContent = 'Synced';
+            $('xpBadge').textContent = `${state.xp} XP`;
+        }
+
+        function levelSubjects() { return subjects[state.currentLevel] || subjects.olevel; }
+        function activeSubjectMeta() { return levelSubjects().find(s => s.name === state.currentSubject) || levelSubjects()[0]; }
+        function doneKey(title) { return `${state.currentLevel}:${state.currentSubject}:${title}`; }
+        function isDone(title) { return state.done.includes(doneKey(title)); }
+        function isBookmarked(title) { return state.bookmarks.includes(doneKey(title)); }
+        function addXP(amount) { state.xp += amount;
+            saveState();
+            updateSyncBadge(); }
+
+        function cacheSet(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
+
+        function cacheGet(key, fallback = []) {
+            try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); } catch { return fallback; }
+        }
+
+        // ─── STREAK ENGINE ──────────────────────────────────────────
+        function updateStreak() {
+            const today = new Date().toDateString();
+            if (state.lastVisit === today) return;
+            const yesterday = new Date(Date.now() - 86400000).toDateString();
+            if (state.lastVisit === yesterday) {
+                state.streak += 1;
+            } else if (state.lastVisit) {
+                state.streak = 0;
+            } else {
+                state.streak = 1;
+            }
+            state.lastVisit = today;
+            if (state.streak % 7 === 0 && state.streak > 0) {
+                addXP(50);
+                awardBadge(`${state.streak}-Day Streak`);
+                toast(`🔥 ${state.streak}-day streak! +50 XP bonus!`);
+            }
+            saveState();
+        }
+
+        // ─── PREMIUM ──────────────────────────────────────────────────
+        function isPremium() {
+            if (!state.premium.active) return false;
+            if (state.premium.expiry && new Date(state.premium.expiry) < new Date()) {
+                state.premium.active = false;
+                saveState();
+                return false;
+            }
+            return true;
+        }
+
+        function activatePremium(days = 30) {
+            const expiry = new Date();
+            expiry.setDate(expiry.getDate() + days);
+            state.premium.active = true;
+            state.premium.expiry = expiry.toISOString();
+            saveState();
+            toast(`🎉 Premium activated for ${days} days!`);
+        }
+
+        // ─── PAYNOW MOCK ────────────────────────────────────────────
+        function handlePaynow(amount, callback) {
+            toast(`⏳ Processing ${amount} via Paynow...`);
+            setTimeout(() => {
+                activatePremium(30);
+                if (callback) callback();
+                toast('✅ Payment successful! Premium unlocked.');
+            }, 1500);
+        }
+
+        // ─── BADGES & RANK ──────────────────────────────────────────
+        function awardBadge(name) {
+            if (!state.badges.includes(name)) {
+                state.badges.push(name);
+                saveState();
+                toast(`🏅 Badge earned: ${name}`);
+            }
+        }
+
+        function addRankPoints(pts) { state.rankPoints += pts;
+            saveState();
+            toast(`+${pts} rank points`); }
+
+        // ─── ERROR LOG ───────────────────────────────────────────────
+        function logError(question, correctAnswer) {
+            state.errorLog.push({ question, correctAnswer, subject: state.currentSubject, level: state.currentLevel, date: Date.now() });
+            saveState();
+        }
+
+        // ─── PREDICTIVE GRADE AI ────────────────────────────────────
+        function predictGrade() {
+            const quizzes = quizSeed.filter(q => q.level === state.currentLevel && q.subject === state.currentSubject);
+            if (quizzes.length === 0) return 'N/A';
+            let totalWeight = 0,
+                weightedScore = 0;
+            const difficultyWeight = { easy: 1, medium: 2, hard: 3 };
+            quizzes.forEach((q, idx) => {
+                const weight = difficultyWeight[q.difficulty] || 1;
+                totalWeight += weight;
+                const key = `${state.currentLevel}:${state.currentSubject}:quiz:${idx}`;
+                if (state.done.includes(key)) weightedScore += weight;
+            });
+            const percent = (weightedScore / totalWeight) * 100;
+            if (percent >= 80) return 'A';
+            if (percent >= 60) return 'B';
+            if (percent >= 40) return 'C';
+            return 'D';
+        }
+
+        // ─── MOCK EXAM GENERATOR ────────────────────────────────────
+        function generateMockExam() {
+            const pool = quizSeed.filter(q => q.level === state.currentLevel && q.subject === state.currentSubject);
+            if (pool.length < 5) return 'Not enough questions for a mock exam.';
+            const selected = pool.sort(() => Math.random() - 0.5).slice(0, 5);
+            let html = `<div class="card"><h3>📝 Mock Exam: ${escapeHtml(state.currentSubject)}</h3><div class="meta">${activeSubjectMeta().code} · ZIMSEC Format</div>`;
+            selected.forEach((q, i) => {
+                html += `<p style="margin:12px 0;"><strong>${i+1}. ${escapeHtml(q.question)}</strong><br>`;
+                q.options.forEach((opt, j) => {
+                    html += `&nbsp;&nbsp;&nbsp;${String.fromCharCode(65+j)}. ${escapeHtml(opt)}<br>`;
+                });
+                html += `</p>`;
+            });
+            html += `<button class="btn btn-primary" onclick="window.print()">🖨️ Print Exam</button></div>`;
+            return html;
+        }
+
+        // ─── RENDER LEVEL / SUBJECT ──────────────────────────────
+        function renderLevelStrip() {
+            const levels = [
+                ['olevel', 'O Level'],
+                ['alevel', 'A Level'],
+                ['grade7', 'Grade 7']
+            ];
+            $('levelStrip').innerHTML = levels.map(([id, label]) =>
+                `<button class="level-chip ${state.currentLevel === id ? 'active' : ''}" data-level="${id}">${label}</button>`
+            ).join('');
+            document.querySelectorAll('.level-chip').forEach(btn => {
+                btn.onclick = () => {
+                    state.currentLevel = btn.dataset.level;
+                    state.currentSubject = levelSubjects()[0]?.name || 'Mathematics';
+                    renderLevelStrip();
+                    renderSubjectStrip();
+                    renderActiveTab();
+                };
+            });
+        }
+
+        function renderSubjectStrip() {
+            $('subjectStrip').innerHTML = levelSubjects().map(subject =>
+                `<button class="subject-chip ${subject.name === state.currentSubject ? 'active' : ''}">${escapeHtml(subject.name)} <small>${subject.code}</small></button>`
+            ).join('');
+            [...document.querySelectorAll('.subject-chip')].forEach((btn, index) => {
+                btn.onclick = () => {
+                    state.currentSubject = levelSubjects()[index].name;
+                    renderSubjectStrip();
+                    renderActiveTab();
+                };
+            });
+        }
+
+        // ─── DATA LOADERS ────────────────────────────────────────────
+        async function loadNotes() {
+            const cacheKey = `notes_cache_${state.currentLevel}_${state.currentSubject}`;
+            const seeded = (notesSeed[state.currentSubject] || []).filter(item => item.level === state.currentLevel || !item.level);
+            let remote = [];
+            try {
+                remote = await supabase(`notes?select=*&level=eq.${encodeURIComponent(state.currentLevel)}&subject=eq.${encodeURIComponent(state.currentSubject)}&order=created_at.desc`, { headers: getHeaders(false) });
+                cacheSet(cacheKey, remote);
+            } catch { remote = cacheGet(cacheKey, []); }
+            return [...remote, ...seeded.filter(seed => !remote.some(r => r.title === seed.title))];
+        }
+
+        async function loadPapers() {
+            const cacheKey = `papers_cache_${state.currentLevel}_${state.currentSubject}`;
+            const seeded = papersSeed.filter(item => item.level === state.currentLevel && item.subject === state.currentSubject);
+            let remote = [];
+            try {
+                remote = await supabase(`past_papers?select=*&level=eq.${encodeURIComponent(state.currentLevel)}&subject=eq.${encodeURIComponent(state.currentSubject)}&order=year.desc`, { headers: getHeaders(false) });
+                cacheSet(cacheKey, remote);
+            } catch { remote = cacheGet(cacheKey, []); }
+            return [...remote, ...seeded.filter(seed => !remote.some(r => `${r.title}|${r.year}` === `${seed.title}|${seed.year}`))];
+        }
+
+        async function loadCommunity() {
+            const cacheKey = 'community_cache';
+            let remote = [];
+            try {
+                remote = await supabase('community_posts?select=*&order=created_at.desc', { headers: getHeaders(false) });
+                cacheSet(cacheKey, remote);
+            } catch { remote = cacheGet(cacheKey, []); }
+            return remote;
+        }
+
+        function getQuizzes() { return quizSeed.filter(q => q.level === state.currentLevel && q.subject === state.currentSubject); }
+
+        function getFlashcards() { return flashcardSeed.filter(f => f.level === state.currentLevel && f.subject === state.currentSubject); }
+
+        // ─── RENDER LEARN (Notes + Flashcards) ──────────────────────
+        async function renderLearn() {
+            const meta = activeSubjectMeta();
+            const notes = await loadNotes();
+            const flashcards = getFlashcards();
+
+            $('learnTab').innerHTML = `
+          <div class="card">
+            <div class="row-between">
+              <div><h2>${escapeHtml(state.currentSubject)}</h2><div class="meta">Code ${meta.code} · Notes + Flashcards offline</div></div>
+              <span class="tag">${notes.length} topics · ${flashcards.length} cards</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>📘 Subject notes</h3>
+            ${notes.length ? notes.map((note, index) => `
+              <article class="topic">
+                <div class="topic-head">
+                  <div><h4>${escapeHtml(note.title)}</h4><div class="meta">${isDone(note.title) ? '✅ Completed' : 'Tap read to study'}${note.author ? ` · by ${escapeHtml(note.author)}` : ''}</div></div>
+                  <div class="inline-actions">
+                    <button class="btn btn-outline btn-sm" data-toggle-note="note-${index}">📖 Read</button>
+                    <button class="btn ${isBookmarked(note.title) ? 'btn-accent' : 'btn-outline'} btn-sm" data-bookmark="${escapeHtml(note.title)}">⭐ Save</button>
+                    <button class="btn btn-primary btn-sm" data-complete="${escapeHtml(note.title)}">✅ Done</button>
+                  </div>
+                </div>
+                <div id="note-${index}" class="notes-body">${escapeHtml(note.body)}</div>
+              </article>
+            `).join('') : '<div class="empty">No notes available for this subject yet.</div>'}
+          </div>
+          <div class="card">
+            <h3>🃏 Flashcards (spaced repetition)</h3>
+            ${flashcards.length ? flashcards.map((card, idx) => `
+              <div class="flashcard-item">
+                <div class="flashcard-face" data-flip="fc-${idx}"><span>${escapeHtml(card.term)}</span></div>
+                <div id="fc-${idx}" class="notes-body" style="margin-top:6px;"><strong>Definition:</strong> ${escapeHtml(card.definition)}</div>
+              </div>
+            `).join('') : '<div class="empty">No flashcards for this subject yet.</div>'}
+          </div>
+          <div class="card">
+            <h3>✏️ Add a note</h3>
+            <div class="meta">Posts to Supabase when online. Saves to queue when offline.</div>
+            <input class="input" id="noteTitle" placeholder="Note title" />
+            <textarea id="noteBody" placeholder="Write note content..."></textarea>
+            <button class="btn btn-primary" id="postNoteBtn">📤 Post Note</button>
+          </div>
+        `;
+
+            document.querySelectorAll('[data-toggle-note]').forEach(btn => { btn.onclick = () => $(btn.dataset.toggleNote).classList.toggle('show'); });
+            document.querySelectorAll('[data-flip]').forEach(el => { el.onclick = () => $(el.dataset.flip).classList.toggle('show'); });
+            document.querySelectorAll('[data-bookmark]').forEach(btn => {
+                btn.onclick = () => {
+                    const key = doneKey(btn.dataset.bookmark);
+                    if (state.bookmarks.includes(key)) state.bookmarks = state.bookmarks.filter(x => x !== key);
+                    else state.bookmarks.push(key);
+                    saveState();
+                    renderLearn();
+                };
+            });
+            document.querySelectorAll('[data-complete]').forEach(btn => {
+                btn.onclick = () => {
+                    const key = doneKey(btn.dataset.complete);
+                    if (!state.done.includes(key)) { state.done.push(key);
+                        addXP(25);
+                        saveState();
+                        toast('Topic completed. +25 XP');
+                        renderLearn(); }
+                };
+            });
+            $('postNoteBtn').onclick = postNote;
+        }
+
+        // ─── RENDER QUIZ ─────────────────────────────────────────────
+        async function renderQuiz() {
+            const quizzes = getQuizzes();
+            const meta = activeSubjectMeta();
+            const prediction = predictGrade();
+
+            $('quizTab').innerHTML = `
+          <div class="card">
+            <div class="row-between">
+              <div><h2>🎯 Knowledge Quiz</h2><div class="meta">${escapeHtml(state.currentSubject)} · ${meta.code} · ${quizzes.length} questions</div></div>
+              <span class="tag">${quizzes.length} Qs</span>
+            </div>
+            <div style="text-align:center;margin-top:8px;"><span class="meta">🤖 Predicted Grade: </span><strong style="font-size:1.5rem;">${prediction}</strong></div>
+          </div>
+          ${quizzes.length ? quizzes.map((q, idx) => `
+            <div class="card quiz-item" data-q="${idx}">
+              <h4>${idx+1}. ${escapeHtml(q.question)} <span class="tag" style="font-size:.6rem;">${q.difficulty||'easy'}</span></h4>
+              <div class="quiz-options">${q.options.map((opt, oi) => `<label><input type="radio" name="q${idx}" value="${oi}" /> ${escapeHtml(opt)}</label>`).join('')}</div>
+              <div class="inline-actions">
+                <button class="btn btn-primary btn-sm" data-check="q${idx}" data-correct="${q.correct}" data-hint="${escapeHtml(q.hint)}">✅ Check</button>
+                <button class="btn btn-outline btn-sm" data-hint-show="q${idx}">💡 Hint</button>
+              </div>
+              <div id="feedback-${idx}" class="quiz-feedback" style="display:none;"></div>
+              <div id="hint-${idx}" class="meta" style="display:none;margin-top:4px;">💡 ${escapeHtml(q.hint)}</div>
+            </div>
+          `).join('') : '<div class="card"><div class="empty">No quizzes for this subject yet.</div></div>'}
+          <div class="card">
+            <h3>📊 Your progress</h3>
+            <div class="badge-grid">
+              <div class="badge"><strong>${quizzes.length}</strong><div class="meta">Total Qs</div></div>
+              <div class="badge"><strong>${state.done.filter(d => d.startsWith(state.currentLevel+':'+state.currentSubject)).length}</strong><div class="meta">Completed</div></div>
+              <div class="badge"><strong>${state.xp}</strong><div class="meta">XP</div></div>
+              <div class="badge"><strong>${prediction}</strong><div class="meta">Grade</div></div>
+            </div>
+          </div>
+        `;
+
+            document.querySelectorAll('[data-check]').forEach(btn => {
+                btn.onclick = () => {
+                    const qIdx = btn.dataset.check.replace('q', '');
+                    const selected = document.querySelector(`input[name="q${qIdx}"]:checked`);
+                    const feedback = $(`feedback-${qIdx}`);
+                    const correct = Number(btn.dataset.correct);
+                    const questionText = quizSeed.find((q, i) => i === Number(qIdx) && q.level === state.currentLevel && q.subject === state.currentSubject)?.question || '';
+                    if (!selected) { feedback.style.display = 'block';
+                        feedback.className = 'quiz-feedback incorrect';
+                        feedback.textContent = '⚠️ Please select an answer first.'; return; }
+                    const val = Number(selected.value);
+                    feedback.style.display = 'block';
+                    if (val === correct) {
+                        feedback.className = 'quiz-feedback correct';
+                        feedback.textContent = '✅ Correct! Well done! +10 XP';
+                        addXP(10);
+                        const key = `${state.currentLevel}:${state.currentSubject}:quiz:${qIdx}`;
+                        if (!state.done.includes(key)) { state.done.push(key);
+                            saveState(); }
+                    } else {
+                        feedback.className = 'quiz-feedback incorrect';
+                        feedback.textContent = `❌ Not quite. The correct answer was: ${escapeHtml(btn.dataset.hint)}`;
+                        logError(questionText, btn.dataset.hint);
+                    }
+                    $(`hint-${qIdx}`).style.display = 'block';
+                };
+            });
+            document.querySelectorAll('[data-hint-show]').forEach(btn => { btn.onclick = () => { const qIdx = btn.dataset.hintShow.replace('q', '');
+                    $(`hint-${qIdx}`).style.display = 'block'; }; });
+        }
+
+        // ─── RENDER PAPERS ──────────────────────────────────────────
+        async function renderPapers() {
+            const papers = await loadPapers();
+            const meta = activeSubjectMeta();
+            const premium = isPremium();
+            $('papersTab').innerHTML = `
+          <div class="card"><div class="row-between"><div><h2>📄 Past Papers</h2><div class="meta">${escapeHtml(state.currentSubject)} · ${meta.code} ${premium ? '🔓 Premium active' : '🔒 Free + Premium'}</div></div><span class="tag">${papers.length} items</span></div></div>
+          ${!premium ? `<div class="card paywall-overlay"><div class="lock-icon">🔒</div><h3>Unlock Premium Papers</h3><p>Get marking schemes, solution templates and advanced past papers with worked answers.</p><button class="btn btn-accent" id="premiumUnlockBtn">💰 Unlock with Paynow ($5 USD / 30 days)</button><div class="meta" style="margin-top:6px;">EcoCash · InnBucks · OneMoney supported</div></div>` : `<div class="card" style="background:var(--accent);color:var(--primary);"><strong>🔓 Premium active</strong> — you have access to all marking schemes and solution papers.</div>`}
+          <div class="card"><h3>📂 Available papers</h3>${papers.length ? papers.map(paper => `
+            <div class="paper-item"><div class="row-between"><div><strong>${escapeHtml(paper.title || `${paper.year} ${paper.paper_type}`)}</strong><div class="meta">${paper.year} · ${escapeHtml(paper.paper_type || 'Paper')} ${paper.code ? '· '+paper.code : ''} ${paper.premium ? '🔒 Premium' : '📖 Free'}</div></div><div>${paper.premium && !premium ? `<button class="btn btn-accent btn-sm" data-unlock-paper="${escapeHtml(paper.title)}">🔓 Unlock</button>` : paper.url ? `<a class="btn btn-outline btn-sm" href="${escapeHtml(paper.url)}" target="_blank" rel="noreferrer">Open</a>` : `<span class="tag">${paper.premium ? '🔒 Locked' : '📄 Demo'}</span>`}</div></div></div>
+          `).join('') : '<div class="empty">No past papers found.</div>'}</div>
+          <div class="card"><h3>📤 Add past paper</h3><input class="input" id="paperTitle" placeholder="Paper title e.g. 2024 Paper 1" /><input class="input" id="paperYear" type="number" placeholder="Year" /><input class="input" id="paperUrl" placeholder="Public URL (optional)" /><label style="display:flex;align-items:center;gap:8px;font-size:.85rem;margin:4px 0 8px;"><input type="checkbox" id="paperPremium" /> 🔒 Mark as Premium</label><button class="btn btn-primary" id="postPaperBtn">📤 Post Past Paper</button></div>
+        `;
+            const unlockBtn = $('premiumUnlockBtn');
+            if (unlockBtn) unlockBtn.onclick = () => { handlePaynow('$5 USD', () => { renderPapers(); }); };
+            document.querySelectorAll('[data-unlock-paper]').forEach(btn => { btn.onclick = () => { handlePaynow('$2 USD', () => { toast('🔓 Paper unlocked! Reloading...');
+                        renderPapers(); }); }; });
+            $('postPaperBtn').onclick = postPaper;
+        }
+
+        // ─── RENDER PLANNER ─────────────────────────────────────────
+        async function renderPlanner() {
+            const plannerData = JSON.parse(localStorage.getItem('tutord_planner') || '[]');
+            const today = new Date();
+            $('plannerTab').innerHTML = `
+          <div class="card"><div class="row-between"><div><h2>📅 Exam Planner</h2><div class="meta">Set your exam dates and track countdowns</div></div><span class="tag">🔥 ${state.streak} day streak</span></div><div class="streak-display" style="margin-top:6px;"><span class="fire">🔥</span><span>${state.streak} day${state.streak !== 1 ? 's' : ''} streak</span><span class="meta" style="font-size:.8rem;font-weight:400;">${state.streak >= 7 ? '🌟 Amazing!' : 'Keep going!'}</span></div></div>
+          <div class="card"><h3>➕ Add exam</h3><input class="input" id="examTitle" placeholder="Exam name (e.g. Mathematics Paper 1)" /><input class="input" id="examDate" type="date" /><button class="btn btn-primary" id="addExamBtn">📌 Add Exam</button></div>
+          <div class="card"><h3>📋 Your exams</h3>${plannerData.length ? plannerData.map((exam, idx) => { const examDate = new Date(exam.date); const diff = Math.ceil((examDate - today) / (1000 * 60 * 60 * 24)); const isUrgent = diff <= 7 && diff >= 0; const isPast = diff < 0; return `<div class="planner-item"><div class="row-between"><div><strong>${escapeHtml(exam.title)}</strong><div class="meta">${exam.date}</div></div><div>${isPast ? `<span class="tag" style="background:#f8d7da;color:#721c24;">✅ Passed</span>` : `<span class="countdown ${isUrgent ? 'urgent' : ''}">${diff} day${diff !== 1 ? 's' : ''}</span>`}<button class="btn btn-danger btn-sm" data-del-exam="${idx}">✕</button></div></div>${!isPast && diff >= 0 ? `<div class="meta" style="margin-top:4px;">${isUrgent ? '⚠️ Coming soon!' : '📖 You have time to prepare.'}</div>` : ''}</div>`; }).join('') : '<div class="empty">No exams added yet. Start planning!</div>'}</div>
+        `;
+            $('addExamBtn').onclick = () => { const title = $('examTitle').value.trim(); const date = $('examDate').value; if (!title || !date) return toast('Enter exam name and date'); const planner = JSON.parse(localStorage.getItem('tutord_planner') || '[]');
+                planner.push({ title, date, added: Date.now() });
+                localStorage.setItem('tutord_planner', JSON.stringify(planner));
+                $('examTitle').value = '';
+                $('examDate').value = '';
+                toast('📌 Exam added!');
+                renderPlanner(); };
+            document.querySelectorAll('[data-del-exam]').forEach(btn => { btn.onclick = () => { const idx = Number(btn.dataset.delExam); const planner = JSON.parse(localStorage.getItem('tutord_planner') || '[]');
+                    planner.splice(idx, 1);
+                    localStorage.setItem('tutord_planner', JSON.stringify(planner));
+                    toast('🗑️ Exam removed');
+                    renderPlanner(); }; });
+        }
+
+        // ─── RENDER COMMUNITY ──────────────────────────────────────
+        async function renderCommunity() {
+            const posts = await loadCommunity();
+            $('communityTab').innerHTML = `
+          <div class="card"><h2>💬 Community</h2><div class="meta">Ask a question, share an update or help other students.</div></div>
+          <div class="card"><h3>✏️ New post</h3><input class="input" id="communityTitle" placeholder="Post title" /><textarea id="communityBody" placeholder="Write your post..."></textarea><button class="btn btn-primary" id="postCommunityBtn">📤 Post</button></div>
+          <div class="card"><h3>📢 Recent posts</h3>${posts.length ? posts.map(post => `<div class="post-item"><strong>${escapeHtml(post.title)}</strong><div class="meta">${escapeHtml(post.author || 'Anonymous')} · ${new Date(post.created_at || Date.now()).toLocaleString()}</div><p>${escapeHtml(post.body)}</p></div>`).join('') : '<div class="empty">No community posts yet. Be the first!</div>'}</div>
+        `;
+            $('postCommunityBtn').onclick = postCommunity;
+        }
+
+        // ─── RENDER PROFILE ─────────────────────────────────────────
+        function renderProfile() {
+            const totalTopics = Object.values(notesSeed).reduce((sum, arr) => sum + arr.length, 0);
+            const completed = state.done.filter(d => !d.includes(':quiz:')).length;
+            const badgeData = [
+                { label: 'XP', value: state.xp }, { label: 'Done', value: completed }, { label: 'Saved', value: state.bookmarks.length },
+                { label: 'Rank', value: state.rankPoints }, { label: 'Streak', value: state.streak }
+            ];
+            $('profileTab').innerHTML = `
+          <div class="card"><h2>👤 ${escapeHtml(state.profile.name || 'Student')}</h2><div class="meta">${escapeHtml(state.profile.grade || '')} · ${escapeHtml(state.profile.school || '')}</div><p>${escapeHtml(state.profile.bio || '')}</p><div class="meta" style="margin-top:4px;">${state.premium.active ? '🔓 Premium active until ' + new Date(state.premium.expiry).toLocaleDateString() : '🔒 Free account'}</div></div>
+          <div class="card"><h3>⭐ Progress</h3><div class="badge-grid">${badgeData.map(item => `<div class="badge"><strong>${item.value}</strong><div class="meta">${item.label}</div></div>`).join('')}<div class="badge"><strong>${totalTopics ? Math.round((completed / totalTopics) * 100) : 0}%</strong><div class="meta">Complete</div></div></div></div>
+          <div class="card"><h3>🏅 Badges</h3>${state.badges.length ? state.badges.map(b => `<span class="tag" style="margin:3px;">🏅 ${b}</span>`).join(' ') : '<div class="empty">Complete streaks and challenges to earn badges.</div>'}</div>
+          <div class="card"><h3>✏️ Edit profile</h3><input class="input" id="profileName" value="${escapeHtml(state.profile.name || '')}" placeholder="Name" /><input class="input" id="profileSchool" value="${escapeHtml(state.profile.school || '')}" placeholder="School" /><input class="input" id="profileGrade" value="${escapeHtml(state.profile.grade || '')}" placeholder="Grade" /><textarea id="profileBio" placeholder="Short bio">${escapeHtml(state.profile.bio || '')}</textarea><button class="btn btn-primary" id="saveProfileBtn">💾 Save Profile</button></div>
+          <div class="card"><h3>🔐 Premium Management</h3><div class="meta">${state.premium.active ? `Active until ${new Date(state.premium.expiry).toLocaleDateString()}` : 'No active subscription'}</div>${!state.premium.active ? `<button class="btn btn-accent" id="premiumFromProfile">💰 Unlock Premium ($5 USD / 30 days)</button>` : `<button class="btn btn-danger" id="premiumCancelBtn">❌ Cancel Premium</button>`}</div>
+        `;
+            $('saveProfileBtn').onclick = () => { state.profile = { name: $('profileName').value.trim() || 'Student', school: $('profileSchool').value.trim(), grade: $('profileGrade').value.trim(), bio: $('profileBio').value.trim() };
+                saveState();
+                toast('Profile saved');
+                renderProfile(); };
+            const premiumFromProfile = $('premiumFromProfile');
+            if (premiumFromProfile) premiumFromProfile.onclick = () => { handlePaynow('$5 USD', () => { renderProfile(); }); };
+            const premiumCancelBtn = $('premiumCancelBtn');
+            if (premiumCancelBtn) premiumCancelBtn.onclick = () => { if (confirm('Cancel your premium subscription?')) { state.premium.active = false;
+                        state.premium.expiry = '';
+                        saveState();
+                        toast('Premium cancelled');
+                        renderProfile(); } };
+        }
+
+        // ─── RENDER TOOLS (ALL PREMIUM FEATURES) ────────────────────
+        function renderTools() {
+            const meta = activeSubjectMeta();
+            const prediction = predictGrade();
+
+            $('toolsTab').innerHTML = `
+          <div class="card"><h2>🛠️ Premium Tools</h2><div class="meta">Gamification · AI · Multimedia · B2B</div></div>
+
+          <!-- GAMIFICATION: Duels & Boss Battles -->
+          <div class="card">
+            <h3>⚔️ Syllabus Duels</h3>
+            <p class="meta">Challenge a bot opponent in a 60‑sec trivia battle on ${escapeHtml(state.currentSubject)}.</p>
+            <button class="btn btn-accent" id="startDuelBtn">⚡ Start Duel</button>
+            <div id="duelArea" style="margin-top:10px;"></div>
+          </div>
+          <div class="card">
+            <h3>👾 Boss Battle: ${escapeHtml(state.currentSubject)}</h3>
+            <p class="meta">Defeat the subject boss with 5 hard questions to earn the Boss Slayer badge.</p>
+            <button class="btn btn-danger" id="startBossBtn">🗡️ Fight Boss</button>
+            <div id="bossArea" style="margin-top:10px;"></div>
+          </div>
+
+          <!-- ADAPTIVE AI: Predictive Grade & Error Log -->
+          <div class="card">
+            <h3>🤖 Predictive Grade AI</h3>
+            <p>Your projected ZIMSEC grade for <strong>${escapeHtml(state.currentSubject)}</strong>:</p>
+            <div class="grade-display">${prediction}</div>
+            <div class="meta">Based on your quiz accuracy, difficulty weightings, and completion rate.</div>
+          </div>
+          <div class="card">
+            <h3>📋 Smart Error Log</h3>
+            <p class="meta">Every wrong answer is collected here for targeted re-testing.</p>
+            ${state.errorLog.length ? state.errorLog.map((e,i) => `
+              <div class="post-item">
+                <strong>${escapeHtml(e.question)}</strong>
+                <div class="meta">Missed · Correct: ${escapeHtml(e.correctAnswer)} · ${escapeHtml(e.subject)}</div>
+                <button class="btn btn-sm btn-outline" data-retest="${i}">🔄 Retest This</button>
+              </div>
+            `).join('') : '<div class="empty">No errors logged yet. Great job!</div>'}
+            <div id="retestArea" style="margin-top:10px;"></div>
+          </div>
+
+          <!-- AI VOICE COMPANION -->
+          <div class="card">
+            <h3>🎙️ AI Voice Companion</h3>
+            <p class="meta">Ask the AI tutor a question about ${escapeHtml(state.currentSubject)}.</p>
+            <div id="voiceChatLog" style="max-height:200px;overflow:auto;margin-bottom:8px;"></div>
+            <div style="display:flex;gap:8px;">
+              <input class="input" id="voiceInput" placeholder="Type your question..." style="margin:0;" />
+              <button class="btn btn-primary" id="voiceAskBtn">Ask</button>
+              <button class="btn btn-outline" id="voiceMicBtn" title="Use microphone">🎤</button>
+            </div>
+          </div>
+
+          <!-- MULTIMEDIA: Virtual Practicals -->
+          <div class="card">
+            <h3>🔬 Virtual Science Practicals</h3>
+            <select class="input" id="simSelect">
+              <option value="">-- Choose a simulation --</option>
+              <option value="ohms">Physics: Ohm's Law (V=IR)</option>
+              <option value="titration">Chemistry: Acid-Base Titration</option>
+              <option value="photosynth">Biology: Photosynthesis Rate</option>
+            </select>
+            <div id="simCanvasContainer" class="sim-canvas"></div>
+          </div>
+
+          <!-- FORMULA & ESSAY BUILDERS -->
+          <div class="card">
+            <h3>📐 Formula & Essay Builders</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-outline" id="formulaBtn">📏 Math Formulas</button>
+              <button class="btn btn-outline" id="essayBtn">📝 Essay Builder</button>
+            </div>
+            <div id="buildersArea" style="margin-top:10px;"></div>
+          </div>
+
+          <!-- AUDIO SUMMARIES -->
+          <div class="card">
+            <h3>🔊 Audio Summaries</h3>
+            <p class="meta">Listen to topic summaries using your device's text-to-speech.</p>
+            <button class="btn btn-primary" id="readSummaryBtn">🎧 Read ${escapeHtml(state.currentSubject)} Summary Aloud</button>
+          </div>
+
+          <!-- MOCK EXAM GENERATOR -->
+          <div class="card">
+            <h3>📋 Mock Exam Generator</h3>
+            <p class="meta">Create a printable ZIMSEC-style exam from the question bank.</p>
+            <button class="btn btn-accent" id="mockExamBtn">📝 Generate Mock Exam</button>
+            <div id="mockExamArea" style="margin-top:10px;"></div>
+          </div>
+
+          <!-- B2B: TEACHER DASHBOARD -->
+          <div class="card">
+            <h3>🏫 Teacher Analytics Dashboard</h3>
+            <p class="meta">Mock classroom view for ${escapeHtml(state.currentSubject)} (Form 4).</p>
+            <table>
+              <tr><th>Student</th><th>Quiz Avg</th><th>Predicted Grade</th><th>Weak Areas</th></tr>
+              <tr><td>Alice M.</td><td>85%</td><td>A</td><td>Matrices</td></tr>
+              <tr><td>Bob T.</td><td>62%</td><td>C</td><td>Vectors</td></tr>
+              <tr><td>Carol N.</td><td>91%</td><td>A</td><td>None</td></tr>
+              <tr><td>David K.</td><td>45%</td><td>D</td><td>Algebra, Graphs</td></tr>
+            </table>
+          </div>
+        `;
+
+            // ─── DUEL LOGIC ─────────────────────────────────────────
+            let duelTimerInterval = null;
+            $('startDuelBtn').onclick = () => {
+                if (duelTimerInterval) clearInterval(duelTimerInterval);
+                const pool = quizSeed.filter(q => q.level === state.currentLevel && q.subject === state.currentSubject);
+                if (pool.length === 0) return toast('No questions for this subject.');
+                const question = pool[Math.floor(Math.random() * pool.length)];
+                $('duelArea').innerHTML = `
+              <div class="timer-badge" id="duelTimer">60</div>
+              <h4>${escapeHtml(question.question)}</h4>
+              <div class="quiz-options">${question.options.map((opt,i) => `<label><input type="radio" name="duelQ" value="${i}"> ${escapeHtml(opt)}</label>`).join('')}</div>
+              <button class="btn btn-primary" id="submitDuelBtn">Submit</button>
+              <div id="duelFeedback"></div>
+            `;
+                let timeLeft = 60;
+                const timerDisplay = $('duelTimer');
+                duelTimerInterval = setInterval(() => {
+                    timeLeft--;
+                    if (timerDisplay) timerDisplay.textContent = timeLeft;
+                    if (timeLeft <= 0) {
+                        clearInterval(duelTimerInterval);
+                        const fb = $('duelFeedback');
+                        if (fb) fb.innerHTML = '<div class="quiz-feedback incorrect">⏰ Time up! You lost this duel.</div>';
+                    }
+                }, 1000);
+                $('submitDuelBtn').onclick = () => {
+                    clearInterval(duelTimerInterval);
+                    const selected = document.querySelector('input[name="duelQ"]:checked');
+                    if (!selected) return;
+                    const fb = $('duelFeedback');
+                    if (Number(selected.value) === question.correct) {
+                        if (fb) fb.innerHTML = '<div class="quiz-feedback correct">✅ Correct! You win +15 rank points!</div>';
+                        addRankPoints(15);
+                    } else {
+                        if (fb) fb.innerHTML = `<div class="quiz-feedback incorrect">❌ Wrong. Answer: ${escapeHtml(question.options[question.correct])}</div>`;
+                        logError(question.question, question.options[question.correct]);
+                    }
+                };
+            };
+
+            // ─── BOSS BATTLE LOGIC ──────────────────────────────────
+            $('startBossBtn').onclick = () => {
+                const pool = quizSeed.filter(q => q.level === state.currentLevel && q.subject === state.currentSubject && q.difficulty === 'hard');
+                const finalPool = pool.length >= 5 ? pool : quizSeed.filter(q => q.level === state.currentLevel && q.subject === state.currentSubject).sort(() => Math.random() - 0.5);
+                const bossQs = finalPool.slice(0, 5);
+                let html = '<div class="boss-icon">👾</div>';
+                bossQs.forEach((q, idx) => {
+                    html += `<div style="margin:10px 0;"><strong>${idx+1}. ${escapeHtml(q.question)}</strong>`;
+                    html += `<div class="quiz-options">${q.options.map((opt,oi) => `<label><input type="radio" name="boss${idx}" value="${oi}"> ${escapeHtml(opt)}</label>`).join('')}</div></div>`;
+                });
+                html += `<button class="btn btn-danger" id="submitBoss">Submit All</button><div id="bossFeedback"></div>`;
+                $('bossArea').innerHTML = html;
+                $('submitBoss').onclick = () => {
+                    let score = 0;
+                    bossQs.forEach((q, idx) => {
+                        const sel = document.querySelector(`input[name="boss${idx}"]:checked`);
+                        if (sel && Number(sel.value) === q.correct) score++;
+                        else logError(q.question, q.options[q.correct]);
+                    });
+                    const fb = $('bossFeedback');
+                    if (score === 5) {
+                        if (fb) fb.innerHTML = '<div class="quiz-feedback correct">🎉 Boss defeated! +50 XP +30 rank points</div>';
+                        addXP(50);
+                        addRankPoints(30);
+                        awardBadge('Boss Slayer');
+                    } else {
+                        if (fb) fb.innerHTML = `<div class="quiz-feedback incorrect">You got ${score}/5. The boss wins. Retry!</div>`;
+                    }
+                };
+            };
+
+            // ─── SIMULATIONS ────────────────────────────────────────
+            $('simSelect').onchange = () => {
+                const val = $('simSelect').value;
+                let simHtml = '';
+                if (val === 'ohms') {
+                    simHtml = `<p><strong>Ohm's Law: V = I × R</strong></p>
+                <label>Voltage (V): <input type="range" id="vSlider" min="1" max="12" value="6" oninput="document.getElementById('vVal').textContent=this.value;updateOhm()"> <span id="vVal">6</span> V</label><br>
+                <label>Resistance (R): <input type="range" id="rSlider" min="1" max="10" value="2" oninput="document.getElementById('rVal').textContent=this.value;updateOhm()"> <span id="rVal">2</span> Ω</label><br>
+                <strong>Current (I): <span id="iResult">3.00</span> A</strong>`;
+                } else if (val === 'titration') {
+                    simHtml = `<p><strong>Acid-Base Titration</strong></p>
+                <label>Acid volume (mL): <input type="number" id="acidVol" value="25" onchange="updateTitration()" style="width:80px;"></label>
+                <label>Base concentration (M): <input type="number" id="baseConc" value="0.1" step="0.01" onchange="updateTitration()" style="width:80px;"></label>
+                <strong>Titre: <span id="titreResult">25.0</span> mL</strong>`;
+                } else if (val === 'photosynth') {
+                    simHtml = `<p><strong>Photosynthesis Rate vs Light</strong></p>
+                <label>Light intensity: <input type="range" id="lightSlider" min="0" max="100" value="50" oninput="document.getElementById('lightVal').textContent=this.value;updatePhoto()"> <span id="lightVal">50</span>%</label><br>
+                <strong>O₂ production rate: <span id="photoRate">0.75</span> units/min</strong>`;
+                }
+                $('simCanvasContainer').innerHTML = simHtml;
+                // Initialize values
+                if (val === 'ohms') updateOhm();
+                if (val === 'titration') updateTitration();
+                if (val === 'photosynth') updatePhoto();
+            };
+
+            // ─── BUILDERS ───────────────────────────────────────────
+            $('formulaBtn').onclick = () => {
+                $('buildersArea').innerHTML = `<div class="card"><h4>📏 Mathematics Formulas</h4><ul style="line-height:1.8;">
+              <li><strong>Determinant (2×2):</strong> ad − bc</li>
+              <li><strong>Gradient:</strong> (y₂−y₁)/(x₂−x₁)</li>
+              <li><strong>Quadratic formula:</strong> x = [−b ± √(b²−4ac)] / 2a</li>
+              <li><strong>Area of triangle:</strong> ½ × base × height</li>
+              <li><strong>Pythagoras:</strong> a² + b² = c²</li>
+              <li><strong>Sine rule:</strong> a/sin A = b/sin B = c/sin C</li>
+            </ul></div>`;
+            };
+            $('essayBtn').onclick = () => {
+                $('buildersArea').innerHTML = `<div class="card"><h4>📝 Essay Outline Builder</h4>
+            <p><strong>1. Introduction</strong> – Hook the reader + state your thesis (main argument).</p>
+            <p><strong>2. Body Paragraph 1</strong> – Topic sentence → Evidence → Explanation → Link back.</p>
+            <p><strong>3. Body Paragraph 2</strong> – Second argument with examples.</p>
+            <p><strong>4. Body Paragraph 3</strong> – Counter-argument or additional point.</p>
+            <p><strong>5. Conclusion</strong> – Restate thesis + summarize key points + final thought.</p></div>`;
+            };
+
+            // ─── AUDIO SUMMARY ──────────────────────────────────────
+            $('readSummaryBtn').onclick = () => {
+                const topic = notesSeed[state.currentSubject]?.[0];
+                if (topic && window.speechSynthesis) {
+                    speechSynthesis.cancel();
+                    const utterance = new SpeechSynthesisUtterance(`${state.currentSubject}: ${topic.title}. ${topic.body}`);
+                    utterance.lang = 'en-US';
+                    utterance.rate = 0.9;
+                    speechSynthesis.speak(utterance);
+                    toast('🔊 Reading aloud...');
+                } else {
+                    toast('Speech not supported or no notes available.');
+                }
+            };
+
+            // ─── MOCK EXAM ──────────────────────────────────────────
+            $('mockExamBtn').onclick = () => {
+                $('mockExamArea').innerHTML = generateMockExam();
+            };
+
+            // ─── VOICE COMPANION ────────────────────────────────────
+            const voiceLog = $('voiceChatLog');
+            function addVoiceBubble(text, isUser) {
+                const div = document.createElement('div');
+                div.className = 'voice-chat-bubble' + (isUser ? ' user' : '');
+                div.textContent = text;
+                voiceLog.appendChild(div);
+                voiceLog.scrollTop = voiceLog.scrollHeight;
+            }
+            const aiResponses = {
+                'Mathematics': 'In Mathematics, focus on understanding the underlying concepts. For matrices, remember that multiplication is not commutative: AB ≠ BA. Practice determinant calculations until they become second nature.',
+                'Physics': 'In Physics, always identify the known variables first. Apply the relevant equation like F=ma or V=IR. Draw a free-body diagram for mechanics problems.',
+                'Chemistry': 'For Chemistry, memorize the periodic table trends. Ionic bonds form between metals and non-metals. Balance equations by ensuring atoms are equal on both sides.',
+                'Biology': 'In Biology, understand processes like photosynthesis and respiration as interconnected cycles. Use mnemonics to remember organelle functions.',
+                'Combined Science': 'Combined Science integrates physics, chemistry, and biology. Focus on practical applications and cross-topic connections.',
+                'default': 'That\'s an interesting question. I recommend reviewing your notes and practicing with quizzes to reinforce your understanding. Would you like me to explain a specific topic?'
+            };
+
+            $('voiceAskBtn').onclick = () => {
+                const q = $('voiceInput').value.trim();
+                if (!q) return;
+                addVoiceBubble(q, true);
+                $('voiceInput').value = '';
+                const response = aiResponses[state.currentSubject] || aiResponses['default'];
+                setTimeout(() => addVoiceBubble(response, false), 600);
+            };
+            $('voiceMicBtn').onclick = () => {
+                if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                    const recognition = new SpeechRecognition();
+                    recognition.lang = 'en-US';
+                    recognition.interimResults = false;
+                    recognition.onresult = (event) => {
+                        const transcript = event.results[0][0].transcript;
+                        $('voiceInput').value = transcript;
+                        toast('🎤 Heard: ' + transcript);
+                    };
+                    recognition.onerror = () => toast('🎤 Mic error. Try typing instead.');
+                    recognition.start();
+                    toast('🎤 Listening...');
+                } else {
+                    toast('🎤 Speech recognition not supported in this browser.');
+                }
+            };
+
+            // ─── RETEST ERROR ───────────────────────────────────────
+            document.querySelectorAll('[data-retest]').forEach(btn => {
+                btn.onclick = () => {
+                    const idx = Number(btn.dataset.retest);
+                    const err = state.errorLog[idx];
+                    if (err) {
+                        // Remove from error log and present as a quick quiz
+                        state.errorLog.splice(idx, 1);
+                        saveState();
+                        $('retestArea').innerHTML = `
+                  <div class="quiz-item"><strong>Retest: ${escapeHtml(err.question)}</strong>
+                  <p class="meta">Previous correct answer: ${escapeHtml(err.correctAnswer)}</p>
+                  <button class="btn btn-success btn-sm" id="retestCorrectBtn">✅ I Got It Right</button>
+                  <button class="btn btn-danger btn-sm" id="retestWrongBtn">❌ Still Wrong</button></div>`;
+                        $('retestCorrectBtn').onclick = () => { toast('Great! +5 XP');
+                            addXP(5);
+                            $('retestArea').innerHTML = '';
+                            renderTools(); };
+                        $('retestWrongBtn').onclick = () => { state.errorLog.push(err);
+                            saveState();
+                            toast('Added back to error log. Keep practicing!');
+                            $('retestArea').innerHTML = '';
+                            renderTools(); };
+                    }
+                };
+            });
+        }
+
+        // ─── SIMULATION HELPERS (global) ────────────────────────────
+        window.updateOhm = function() {
+            const v = parseFloat(document.getElementById('vSlider')?.value || 6);
+            const r = parseFloat(document.getElementById('rSlider')?.value || 2);
+            const iEl = document.getElementById('iResult');
+            if (iEl) iEl.textContent = (v / r).toFixed(2);
+        };
+        window.updateTitration = function() {
+            const acidVol = parseFloat(document.getElementById('acidVol')?.value || 25);
+            const baseConc = parseFloat(document.getElementById('baseConc')?.value || 0.1);
+            const titreEl = document.getElementById('titreResult');
+            if (titreEl) titreEl.textContent = (acidVol * baseConc / 0.1).toFixed(1);
+        };
+        window.updatePhoto = function() {
+            const light = parseFloat(document.getElementById('lightSlider')?.value || 50);
+            const rateEl = document.getElementById('photoRate');
+            if (rateEl) rateEl.textContent = (light / 100 * 1.5).toFixed(2);
+        };
+
+        // ─── POST HANDLERS ──────────────────────────────────────────
+        async function postNote() {
+            const title = $('noteTitle').value.trim();
+            const body = $('noteBody').value.trim();
+            if (!title || !body) return toast('Enter a title and note body');
+            const payload = { title, body, level: state.currentLevel, subject: state.currentSubject, author: state.profile.name || 'Student' };
+            try { await supabase('notes', { method: 'POST', headers: getHeaders(), body: JSON.stringify(payload) });
+                toast('Note posted'); } catch { queueInsert('notes', payload);
+                toast('Offline or backend not ready. Note queued.'); }
+            $('noteTitle').value = '';
+            $('noteBody').value = '';
+            renderLearn();
+        }
+
+        async function postPaper() {
+            const title = $('paperTitle').value.trim();
+            const year = Number($('paperYear').value.trim());
+            const url = $('paperUrl').value.trim();
+            const premium = $('paperPremium')?.checked || false;
+            if (!title || !year) return toast('Enter paper title and year');
+            const payload = { title, year, url, level: state.currentLevel, subject: state.currentSubject, code: activeSubjectMeta().code, paper_type: 'Question', premium };
+            try { await supabase('past_papers', { method: 'POST', headers: getHeaders(), body: JSON.stringify(payload) });
+                toast('Past paper posted'); } catch { queueInsert('past_papers', payload);
+                toast('Past paper queued for sync'); }
+            $('paperTitle').value = '';
+            $('paperYear').value = '';
+            $('paperUrl').value = '';
+            if ($('paperPremium')) $('paperPremium').checked = false;
+            renderPapers();
+        }
+
+        async function postCommunity() {
+            const title = $('communityTitle').value.trim();
+            const body = $('communityBody').value.trim();
+            if (!title || !body) return toast('Enter community title and message');
+            const payload = { title, body, author: state.profile.name || 'Student' };
+            try { await supabase('community_posts', { method: 'POST', headers: getHeaders(), body: JSON.stringify(payload) });
+                toast('Community post published'); } catch { queueInsert('community_posts', payload);
+                toast('Community post queued'); }
+            $('communityTitle').value = '';
+            $('communityBody').value = '';
+            renderCommunity();
+        }
+
+        // ─── SEARCH ──────────────────────────────────────────────────
+        function getSearchPool() {
+            const notesCache = Object.keys(localStorage).filter(key => key.startsWith('notes_cache_')).flatMap(key => cacheGet(key, []));
+            const papersCache = Object.keys(localStorage).filter(key => key.startsWith('papers_cache_')).flatMap(key => cacheGet(key, []));
+            return [
+                ...notesCache.map(x => ({ section: 'Notes', title: x.title, body: x.body || x.subject || '' })),
+                ...cacheGet('updates_cache', []).map(x => ({ section: 'Updates', title: x.title, body: x.body })),
+                ...cacheGet('community_cache', []).map(x => ({ section: 'Community', title: x.title, body: x.body })),
+                ...papersCache.map(x => ({ section: 'Past papers', title: x.title, body: `${x.subject || ''} ${x.year || ''}` })),
+                ...Object.entries(notesSeed).flatMap(([section, items]) => items.map(item => ({ section, title: item.title, body: item.body }))),
+                ...updatesSeed.map(item => ({ section: 'Updates', title: item.title, body: item.body })),
+                ...quizSeed.map(q => ({ section: 'Quiz', title: q.question, body: q.options.join(' · ') })),
+                ...flashcardSeed.map(f => ({ section: 'Flashcards', title: f.term, body: f.definition }))
+            ];
+        }
+
+        function bindSearch() {
+            const overlay = $('searchOverlay');
+            $('searchBtn').onclick = () => { overlay.hidden = false;
+                $('searchInput').focus(); };
+            $('closeSearchBtn').onclick = () => { overlay.hidden = true;
+                $('searchInput').value = '';
+                $('searchResults').innerHTML = ''; };
+            overlay.onclick = event => { if (event.target === overlay) $('closeSearchBtn').click(); };
+            $('searchInput').oninput = event => {
+                const q = event.target.value.trim().toLowerCase();
+                const matches = !q ? [] : getSearchPool().filter(item => `${item.title} ${item.body}`.toLowerCase().includes(q)).slice(0, 20);
+                $('searchResults').innerHTML = matches.length ? matches.map(match => `<div class="post-item"><strong>${escapeHtml(match.title)}</strong><div class="meta">${escapeHtml(match.section)}</div><p>${escapeHtml(match.body)}</p></div>`).join('') : '<div class="empty">No results found.</div>';
+            };
+        }
+
+        // ─── TAB ROUTING ──────────────────────────────────────────
+        function renderActiveTab() {
+            const active = document.querySelector('.nav-item.active')?.dataset.tab || 'learnTab';
+            const map = { learnTab: renderLearn, quizTab: renderQuiz, papersTab: renderPapers, plannerTab: renderPlanner, communityTab: renderCommunity, profileTab: renderProfile, toolsTab: renderTools };
+            if (map[active]) map[active]();
+        }
+
+        function bindTabs() {
+            document.querySelectorAll('.nav-item').forEach(btn => {
+                btn.onclick = () => {
+                    document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+                    document.querySelectorAll('.tab-pane').forEach(tab => tab.classList.remove('active'));
+                    btn.classList.add('active');
+                    $(btn.dataset.tab).classList.add('active');
+                    renderActiveTab();
+                };
+            });
+        }
+
+        // ─── INIT ──────────────────────────────────────────────────
+        async function init() {
+            updateStreak();
+            renderLevelStrip();
+            renderSubjectStrip();
+            bindTabs();
+            bindSearch();
+            updateSyncBadge();
+            window.addEventListener('online', async () => { updateSyncBadge();
+                await flushQueue();
+                toast('Back online');
+                renderActiveTab(); });
+            window.addEventListener('offline', () => { updateSyncBadge();
+                toast('Offline mode enabled'); });
+            if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+            await renderLearn();
+            flushQueue();
+        }
+        init();
+    </script>
+</body>
+</html>
